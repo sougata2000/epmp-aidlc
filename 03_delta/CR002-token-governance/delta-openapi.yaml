@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info:
+  title: <Service Name> API Delta
+  version: <next-compatible-version>
+  description: |
+    Baseline: <baseline OpenAPI version>
+    Delta references: <DELTA IDs>
+paths:
+  /resources/{resourceId}:
+    patch:
+      operationId: updateResourceDelta
+      summary: <new capability>
+      parameters:
+        - name: resourceId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                <newField>: { type: string, maxLength: 100 }
+      responses:
+        '200': { description: Updated }
+        '409': { description: Version or business-state conflict }
+

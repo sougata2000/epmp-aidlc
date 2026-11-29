@@ -1,0 +1,15 @@
+Project Alpha is a digital transformation project.
+
+The project is currently 65 percent complete.
+
+The project has a planned completion date of 31 December 2026.
+
+The primary risk is resource availability.
+
+A secondary risk relates to vendor dependency.
+
+The architecture phase has been completed.
+
+System Integration Testing is planned for November 2026.
+
+Productioin deployment is planned for MArch 2027. 

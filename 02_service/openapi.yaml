@@ -1,0 +1,286 @@
+openapi: 3.0.3
+info:
+  title: EPMP GenAI Service (baseline, as-is)
+  version: 0.0.1
+  description: |
+    Contract of the endpoints implemented in `epmp-ai` today. Derived from the source, not generated
+    from a running service. Behaviour that differs from good practice is described as it is:
+    legacy endpoints return HTTP 500 with a generic body on error (defect D-05), there is no
+    authentication (GEN-006) and no rate limiting (GEN-014). The dummy project endpoint is a POC
+    stand-in for the EPMP business API and must not be exposed in production.
+    Planning POSTs accept JSON and stream server-sent events. After a successful database save,
+    a terminal `complete` event carries `id` and `rowCount`. On generation or persistence failure,
+    a terminal `error` event carries a `message` and the draft has no saved rows.
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/v1/ai/text/process:
+    post:
+      operationId: processText
+      summary: Improve or summarise text with the configured prompt for the operation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TextImprovementRequest' }
+      responses:
+        '200':
+          description: Processed text
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TextImprovementResponse' }
+        '500': { $ref: '#/components/responses/ServiceError' }
+  /api/v1/knowledge/documents:
+    post:
+      operationId: ingestDocument
+      summary: Read a document, chunk it, embed it and store it for a project
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, projectId]
+              properties:
+                file: { type: string, format: binary }
+                projectId: { type: string }
+      responses:
+        '200':
+          description: Document indexed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/IngestionResult' }
+        '500': { $ref: '#/components/responses/ServiceError' }
+  /api/v1/knowledge/ask:
+    post:
+      operationId: askKnowledge
+      summary: Answer a question from the project's documents, verified project data and rule result
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RagRequest' }
+      responses:
+        '200':
+          description: Grounded answer with the retrieved chunks
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RagResponse' }
+        '500': { $ref: '#/components/responses/ServiceError' }
+  /api/v1/dummy/projects/{projectId}:
+    get:
+      operationId: getDummyProject
+      summary: POC stand-in for the EPMP business API (returns fixed data)
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Project context
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProjectContext' }
+  /api/v1/ai/wbs:
+    post:
+      operationId: generateWbs
+      summary: Stream an AI-drafted work breakdown structure
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProjectBrief' }
+      responses:
+        '200':
+          description: A `started` event with the UUID, `row` events with WorkPackage objects, and a terminal event.
+          content:
+            text/event-stream:
+              schema: { type: string }
+              example: |
+                event:started
+                data:{"id":"6f08f3f6-6361-4c87-9783-84e50e78c4c1"}
+
+                event:row
+                data:{"code":"1","title":"Discovery","deliverable":"Scope baseline","startDate":"2026-12-01","endDate":"2026-12-04"}
+
+                event:row
+                data:{"code":"1.1","title":"Requirements review","deliverable":"Reviewed requirements","startDate":"2026-12-01","endDate":"2026-12-04"}
+
+                event:complete
+                data:{"id":"6f08f3f6-6361-4c87-9783-84e50e78c4c1","rowCount":2}
+        '400': { $ref: '#/components/responses/PlanningProblem' }
+  /api/v1/ai/wbs/{id}:
+    parameters:
+      - $ref: '#/components/parameters/PlanningDraftId'
+    get:
+      operationId: getWbs
+      summary: Retrieve a completed WBS draft
+      responses:
+        '200':
+          description: Saved WBS draft
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WbsDraft' }
+        '400': { $ref: '#/components/responses/PlanningProblem' }
+        '404': { $ref: '#/components/responses/PlanningProblem' }
+  /api/v1/ai/risks:
+    post:
+      operationId: generateRisks
+      summary: Stream an AI-drafted risk register for a project or saved WBS
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  required: [project]
+                  properties:
+                    project: { $ref: '#/components/schemas/ProjectBrief' }
+                - type: object
+                  required: [wbsId]
+                  properties:
+                    wbsId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A `started` event with the UUID, `row` events with Risk objects, and a terminal event.
+          content:
+            text/event-stream:
+              schema: { type: string }
+        '400': { $ref: '#/components/responses/PlanningProblem' }
+        '404': { $ref: '#/components/responses/PlanningProblem' }
+  /api/v1/ai/risks/{id}:
+    parameters:
+      - $ref: '#/components/parameters/PlanningDraftId'
+    get:
+      operationId: getRisks
+      summary: Retrieve a completed risk draft
+      responses:
+        '200':
+          description: Saved risk register
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RiskDraft' }
+        '400': { $ref: '#/components/responses/PlanningProblem' }
+        '404': { $ref: '#/components/responses/PlanningProblem' }
+components:
+  parameters:
+    PlanningDraftId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    PlanningProblem:
+      description: Invalid planning request or draft ID, or the referenced draft is missing
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            properties:
+              status: { type: integer }
+              title: { type: string }
+              detail: { type: string }
+    ServiceError:
+      description: Any failure (validation errors included, see defect D-05)
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: { type: string, example: Text improvement service failed }
+  schemas:
+    ProjectBrief:
+      type: object
+      description: End date must be on or after start date. Years 0001 through 9999 are supported.
+      required: [projectName, description, startDate, endDate]
+      properties:
+        projectName: { type: string, minLength: 1, maxLength: 120 }
+        description: { type: string, minLength: 1, maxLength: 4000 }
+        startDate: { type: string, format: date }
+        endDate: { type: string, format: date }
+    WorkPackage:
+      type: object
+      required: [code, title, deliverable, startDate, endDate]
+      properties:
+        code: { type: string, example: '2.1' }
+        title: { type: string, maxLength: 120 }
+        deliverable: { type: string, maxLength: 240 }
+        startDate: { type: string, format: date }
+        endDate: { type: string, format: date }
+    Risk:
+      type: object
+      required: [code, description, likelihood, impact, mitigation]
+      properties:
+        code: { type: string, example: 'R-1' }
+        description: { type: string, maxLength: 180 }
+        likelihood: { type: string, enum: [LOW, MEDIUM, HIGH] }
+        impact: { type: string, enum: [LOW, MEDIUM, HIGH] }
+        mitigation: { type: string, maxLength: 300 }
+        wbsCode: { type: string, nullable: true, example: '2.1' }
+    WbsDraft:
+      type: object
+      required: [id, project, rows]
+      properties:
+        id: { type: string, format: uuid }
+        project: { $ref: '#/components/schemas/ProjectBrief' }
+        rows:
+          type: array
+          items: { $ref: '#/components/schemas/WorkPackage' }
+    RiskDraft:
+      type: object
+      required: [id, project, rows]
+      properties:
+        id: { type: string, format: uuid }
+        project: { $ref: '#/components/schemas/ProjectBrief' }
+        wbsId: { type: string, format: uuid, nullable: true }
+        rows:
+          type: array
+          items: { $ref: '#/components/schemas/Risk' }
+    TextOperation:
+      type: string
+      enum: [SPELL_CHECK, IMPROVE, SHORTEN, EXECUTIVE, SUMMARY]
+    TextImprovementRequest:
+      type: object
+      required: [text, operation]
+      properties:
+        text: { type: string, description: Not length-limited today }
+        operation: { $ref: '#/components/schemas/TextOperation' }
+        projectId: { type: string, description: When present, verified project data and the rule result are added to the prompt }
+    TextImprovementResponse:
+      type: object
+      properties:
+        originalText: { type: string }
+        improvedText: { type: string }
+        operation: { $ref: '#/components/schemas/TextOperation' }
+    IngestionResult:
+      type: object
+      properties:
+        projectId: { type: string }
+        filename: { type: string }
+        chunksCreated: { type: integer }
+        status: { type: string, example: INDEXED }
+    RagRequest:
+      type: object
+      required: [question, projectId]
+      properties:
+        question: { type: string }
+        projectId: { type: string }
+    RagResponse:
+      type: object
+      properties:
+        projectId: { type: string }
+        question: { type: string }
+        answer: { type: string }
+        retrievedChunks:
+          type: array
+          items: { type: string }
+    ProjectContext:
+      type: object
+      properties:
+        projectId: { type: string }
+        projectName: { type: string }
+        status: { type: string }
+        openRisks: { type: integer }
+        completionPercent: { type: integer }

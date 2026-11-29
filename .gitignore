@@ -1,0 +1,14 @@
+
+# macOS and IntelliJ
+.DS_Store
+.idea/
+*.iml
+
+# Generated build output
+target/
+*.log
+
+# Local environment files
+.env
+.env.*
+!.env.example
