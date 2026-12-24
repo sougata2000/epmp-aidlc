@@ -10,10 +10,10 @@ Implement approved specifications safely and incrementally. The approved specifi
 |---|---|---|
 | Frontend | Not created yet (use `.kiro/skills/epms-react-ui-builder`) | React application |
 | Backend | `epmp-ai/` | Spring Boot GenAI service |
-| Contracts | `02_service/openapi.yaml`, `03_delta/` | OpenAPI (baseline = as-is) |
-| Database | `epmp-ai/src/main/resources/db/migration` (Flyway); `02_service/schema.sql` is the reference | pgvector store |
+| Contracts | `90_project-context/service/openapi.yaml`, `90_project-context/changes/` | OpenAPI (baseline = as-is) |
+| Database | `epmp-ai/src/main/resources/db/migration` (Flyway); `90_project-context/service/schema.sql` is the reference | pgvector store |
 | Tests | `epmp-ai/src/test/` | Automated tests (one context-load test today) |
-| Plan | `04_delivery/Release-01/IMPLEMENTATION-PLAN.md` | Ordered work with trace IDs |
+| Plan | `90_project-context/delivery/Release-01/IMPLEMENTATION-PLAN.md` | Ordered work with trace IDs |
 
 ## Required Workflow
 

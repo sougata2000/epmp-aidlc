@@ -1,6 +1,6 @@
 # Release Register
 
-One folder per release or sprint under `04_delivery/`. Each folder holds the implementation plan, traceability matrix,
+One folder per release or sprint under `90_project-context/delivery/`. Each folder holds the implementation plan, traceability matrix,
 test plan and sign-off record for that release.
 
 | Release | Folder | Scope (UC / CR) | Baseline version | Model and prompt versions | Status | Release date |

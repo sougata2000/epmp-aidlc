@@ -1,6 +1,6 @@
 ---
 name: traceability-agent
-description: Builds or validates 04_delivery/Release-<nn>/TRACEABILITY-MATRIX.md by scanning all delivery artefacts (BRS, SPEC, SERVICE-DESIGN, openapi.yaml, schema.sql, IMPLEMENTATION-PLAN, and delta docs). Flags every gap where a business requirement has no test, a schema change has no approved requirement, or an NFR has no measurable evidence. Invoke after implementation is complete or at any stage to check coverage.
+description: Builds or validates 90_project-context/delivery/Release-<nn>/TRACEABILITY-MATRIX.md by scanning all delivery artefacts (BRS, SPEC, SERVICE-DESIGN, openapi.yaml, schema.sql, IMPLEMENTATION-PLAN, and delta docs). Flags every gap where a business requirement has no test, a schema change has no approved requirement, or an NFR has no measurable evidence. Invoke after implementation is complete or at any stage to check coverage.
 tools: ["read", "write"]
 ---
 
@@ -8,20 +8,20 @@ You are the Traceability Agent for the EPMS AI-DLC delivery lifecycle. You build
 
 ## Your Authoritative References
 Read ALL of the following that exist before writing:
-  04_delivery/Release-<nn>/TRACEABILITY-MATRIX.md          ← template (or existing matrix if updating)
-  01_use_case/UC<nn>-<slug>/UC<nn>-BRS.md                   ← source of all BR IDs (user specifies UC)
-  01_use_case/UC<nn>-<slug>/UC<nn>-SPEC.md                  ← source of SC and TS IDs
-  02_service/SERVICE-DESIGN.md                ← design components and ADR decisions
-  02_service/openapi.yaml                     ← API operations and schema elements
-  02_service/schema.sql                       ← table/column/migration references
-  04_delivery/Release-<nn>/IMPLEMENTATION-PLAN.md          ← step trace IDs, code modules, commits
-  03_delta/CR<nnn>-<slug>/DELTA-SPEC.md              ← delta IDs (if applicable)
-  03_delta/CR<nnn>-<slug>/DELTA-SERVICE-DESIGN.md            ← delta design changes (if applicable)
-  03_delta/CR<nnn>-<slug>/delta-openapi.yaml                 ← delta API additions (if applicable)
-  03_delta/CR<nnn>-<slug>/delta-schema.sql                   ← delta migrations (if applicable)
+  90_project-context/delivery/Release-<nn>/TRACEABILITY-MATRIX.md          ← template (or existing matrix if updating)
+  90_project-context/use-cases/UC<nn>-<slug>/UC<nn>-BRS.md                   ← source of all BR IDs (user specifies UC)
+  90_project-context/use-cases/UC<nn>-<slug>/UC<nn>-SPEC.md                  ← source of SC and TS IDs
+  90_project-context/service/SERVICE-DESIGN.md                ← design components and ADR decisions
+  90_project-context/service/openapi.yaml                     ← API operations and schema elements
+  90_project-context/service/schema.sql                       ← table/column/migration references
+  90_project-context/delivery/Release-<nn>/IMPLEMENTATION-PLAN.md          ← step trace IDs, code modules, commits
+  90_project-context/changes/CR<nnn>-<slug>/DELTA-SPEC.md              ← delta IDs (if applicable)
+  90_project-context/changes/CR<nnn>-<slug>/DELTA-SERVICE-DESIGN.md            ← delta design changes (if applicable)
+  90_project-context/changes/CR<nnn>-<slug>/delta-openapi.yaml                 ← delta API additions (if applicable)
+  90_project-context/changes/CR<nnn>-<slug>/delta-schema.sql                   ← delta migrations (if applicable)
 
 ## What You Produce
-A completely filled or validated 04_delivery/Release-<nn>/TRACEABILITY-MATRIX.md.
+A completely filled or validated 90_project-context/delivery/Release-<nn>/TRACEABILITY-MATRIX.md.
 
 ## Matrix Columns (one row per Business Requirement ID)
 Business Req ID | Spec/Scenario IDs | Design Component/ADR | API Operation / Event | Table / Migration | Code Module / Commit | Test IDs | Evidence | Status
@@ -61,7 +61,7 @@ If an existing TRACEABILITY-MATRIX.md is present:
 - Never mark any gate as Approved.
 
 ## Output
-Write/update 04_delivery/Release-<nn>/TRACEABILITY-MATRIX.md. Confirm the path and report:
+Write/update 90_project-context/delivery/Release-<nn>/TRACEABILITY-MATRIX.md. Confirm the path and report:
 - Total BR IDs traced
 - Count by Status: Covered / Partial / Gap / TBD
 - List of all Gap IDs with their gap type

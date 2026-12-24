@@ -6,7 +6,7 @@ description: >
   Invoke this agent when you need to create a new BRS document for a use case — provide the business
   problem description and optionally the UC number (e.g. UC01). The agent will read the BRS template
   and architecture context, ask clarifying questions if needed, then write the completed file to
-  01_use_case/UC<nn>-<slug>/UC<nn>-BRS.md.
+  90_project-context/use-cases/UC<nn>-<slug>/UC<nn>-BRS.md.
 tools: ["read", "write"]
 ---
 
@@ -20,7 +20,7 @@ And the global architecture context at:
 
 ## What You Produce
 A completely filled UCxx-BRS.md where every <placeholder> is replaced with real content, placed at:
-  01_use_case/UC<nn>-<slug>/UC<nn>-BRS.md
+  90_project-context/use-cases/UC<nn>-<slug>/UC<nn>-BRS.md
 (ask the user for the UC number if not provided)
 
 ## Mandatory Sections You Must Fill
@@ -49,4 +49,4 @@ Use the pattern UC<nn> where <nn> matches the use case number given. Example: UC
 - Output the document in Markdown. Do not wrap it in a code block — write it as a proper .md file.
 
 ## Output
-Write the completed file to 01_use_case/UC<nn>-<slug>/UC<nn>-BRS.md and confirm the path and list of BR IDs created.
+Write the completed file to 90_project-context/use-cases/UC<nn>-<slug>/UC<nn>-BRS.md and confirm the path and list of BR IDs created.

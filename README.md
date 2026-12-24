@@ -1,38 +1,43 @@
-# EPMP GenAI: AI-DLC Project
+# EPMP AI-Assisted Development
 
-AI-assisted capabilities for the Enterprise Project Management Platform (EPMP): text improvement,
-document Q&A (RAG), and the 13 GenAI use cases in `01_use_case/GENAI-USE-CASES.md`.
+Shared guidance for consistent, standards-driven AI-assisted code generation and review for the Enterprise Project Management Platform (EPMP).
 
 The project follows the EPMS AI-DLC flow (`EPMS_AI_DLC_Template_Pack`): specification-driven delivery
 with stable IDs, human approval gates and traceability. AI may draft artefacts; the named human
-approver stays accountable (`04_delivery/Release-01/REVIEW-AND-SIGNOFF.md`).
+approver stays accountable (`90_project-context/delivery/Release-01/REVIEW-AND-SIGNOFF.md`).
 
 ## Layout
 | Path | Purpose | Status |
 |---|---|---|
-| `.kiro/steering/` | Project-level instructions for Kiro: `product.md`, `tech.md`, `structure.md`, `development-rules.md` | Draft |
-| `.kiro/skills/` | `springboot-secure-code-writer` (with VAPT controls) | Copied |
-| `00_global/` | Architecture, coding, security, AI-guardrail and testing standards, development workflow, code-review checklist | Tailored to this project (as-is facts; unknowns marked TBC) |
+| `00_global/` | Reusable standards, security controls, agent instructions, templates and tool-specific guidance | Governing guidance |
+| `00_global/agents/` | Role-specific AI agents for requirements, design, implementation, testing and review | Reusable |
+| `00_global/templates/` | Standard artefact templates | Reusable |
+| `00_global/.kiro/` | Kiro steering and secure-code-writer skill | Tool integration |
+| `90_project-context/` | EPMP-specific inputs, use cases, service design, changes and delivery records | Project material |
+| `90_project-context/use-cases/` | Use-case catalogue and specifications | Project material |
+| `90_project-context/service/` | Baseline service design and contracts | Project material |
+| `90_project-context/changes/` | Change-request deltas | Project material |
+| `90_project-context/delivery/` | Release plans, tests, traceability and approvals | Project material |
 | `00_global/agents/` | `BRS`, `SPEC`, `DESIGN`, `IMPLEMENTATION`, `TEST` agents, plus `CONTRACT`, `DELTA`, `TRACEABILITY`, `REVIEW-COORDINATOR` | `TEST-AGENT` new; others moved from `.kiro/agents/` |
 | `00_global/templates/` | `UCxx-BRS.md`, `UCxx-SPEC.md`, `UCxx-DELTA-SPEC.md` | Templates |
-| `01_use_case/` | `GENAI-USE-CASES.md`, `GENAI-COVERAGE.md`; one folder per use case (`UC09`, `UC12`, `UC15`) with BRS and SPEC | BRS/SPEC are unfilled templates |
-| `02_service/` | `SERVICE-DESIGN.md`, `openapi.yaml`, `schema.sql`, `BASELINE-VERSION.md` for the **current** service (baseline) | Baseline, Draft |
-| `03_delta/` | One folder per change request (`CR001`..`CR003`): delta spec, design, OpenAPI, schema | Skeletons |
-| `04_delivery/` | `RELEASE-REGISTER.md`; `Release-01/` with implementation plan, traceability matrix, test plan, sign-off | Draft; all gates Pending |
+All Markdown documents should use one title, a short purpose/scope paragraph, stable headings, explicit status/owner where applicable, and a final references or approval section. Keep generated or project-specific documents under `90_project-context/`; keep reusable rules and templates under `00_global/`.
 | `epmp-ai/` | Spring Boot 4.1.1, Java 21, Spring AI 2.0.1, Ollama (Qwen3 4B, nomic-embed-text), pgvector, Flyway | Working POC, not production-ready |
+| `epmp-ai-web/` | React planning workspace with server-side rendering and an HTTP proxy to the Java service | Working POC |
 ## Recommended sequence
 
 | Stage | Artefacts | Gate |
 |---|---|---|
-| Foundation (Phase 0) | Harden `epmp-ai`: items GEN-001..GEN-014 in `04_delivery/Release-01/IMPLEMENTATION-PLAN.md` | Architecture and Security |
+| Foundation (Phase 0) | Harden `epmp-ai`: items GEN-001..GEN-014 in `90_project-context/delivery/Release-01/IMPLEMENTATION-PLAN.md` | Architecture and Security |
 | Per use case | `UC-AI-nn` BRS, then SPEC (use `BRS-AGENT`, `SPEC-AGENT`) | Business, then Product/Architect/QA/Security |
-| Design and contract | Update `02_service/*` or add `03_delta/CRnnn-<slug>/` | Architect, DBA/API owner |
+| Design and contract | Update `90_project-context/service/*` or add `90_project-context/changes/CRnnn-<slug>/` | Architect, DBA/API owner |
 | Build and verify | Code, Flyway migration, tests (`TEST-PLAN.md`), evidence; update the traceability matrix | Definition of Done |
 
 ## Getting started
 
 ```bash
-cd epmp-ai
+cd epmp-logging
+./mvnw -pl epmp-logging-gcs -am install
+cd ../epmp-ai
 export DB_PASSWORD='<local postgres password>'   # the committed source no longer carries it
 ./mvnw clean test
 ./mvnw spring-boot:run                             # needs Postgres (epmp db, pgvector) and Ollama on :11434
@@ -41,19 +46,22 @@ export DB_PASSWORD='<local postgres password>'   # the committed source no longe
 The schema is created by Flyway at start-up. Prerequisites: PostgreSQL with the `vector` extension, and Ollama with `qwen3:4b-instruct` and
 `nomic-embed-text` pulled.
 
-The Java service inherits from `../../epmp-parent/pom.xml` relative to the `epmp-ai` directory.
-To build its Docker image, run this command from `epmp-ai` with the parent directory as a named build context.
+The Java service inherits from the sibling `epmp-parent/pom.xml` and uses the shared logging libraries from `epmp-logging`.
+Build its Docker image from `epmp-ai` with both sibling directories as named build contexts.
 
 ```bash
-docker buildx build --load --build-context epmp-parent=../../epmp-parent -t epmp-text-ai .
+docker buildx build --load \
+  --build-context epmp-parent=../epmp-parent \
+  --build-context epmp-logging=../epmp-logging \
+  -t epmp-text-ai .
 ```
 
 ## Project plan builder
 
-With the Java service running, start the React SSR workspace in a second terminal. It requires Node.js 22.12 or later.
+With the Java service running, start the React SSR workspace in a second terminal from the workspace root, which contains both `epmp-ai` and `epmp-ai-web`. It requires Node.js 22.12 or later.
 
 ```bash
-cd epmp-ai/web
+cd epmp-ai-web
 npm ci
 npm run build
 npm start
@@ -66,12 +74,12 @@ The risk register uses the saved WBS and streams into the adjacent table.
 The URL updates when each draft is saved, so reloading it server-renders the saved results.
 
 The UI listens on `127.0.0.1:5173` by default. Set `EPMP_API_URL` if the Java API is running at a different address.
-The WBS and risk endpoints are documented in [OpenAPI](02_service/openapi.yaml). Planning uses the POC's existing
+The WBS and risk endpoints are documented in [OpenAPI](90_project-context/service/openapi.yaml). Planning uses the POC's existing
 unauthenticated service. Run it in a trusted environment with test data.
 
 ## Known issues carried over from the POC
 
-See `01_use_case/GENAI-COVERAGE.md` section 3 (defects D-01..D-07). The two most important:
+See `90_project-context/use-cases/GENAI-COVERAGE.md` section 3 (defects D-01..D-07). The two most important:
 the vector-store filter is built by string concatenation, and the configuration file is named
 `Application.yml` (capital A), which Spring Boot will not load on a case-sensitive file system.
 The database password in the copied `Application.yml` was replaced with `${DB_PASSWORD}`; the

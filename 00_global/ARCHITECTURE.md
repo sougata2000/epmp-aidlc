@@ -12,7 +12,7 @@
 ## 1. Purpose and Scope
 
 - Business problem: give EPMP users AI assistance (summaries, text improvement, drafting, checks, recommendations) grounded in verified EPMP data and project documents.
-- In scope: the 13 use cases in `01_use_case/GENAI-USE-CASES.md`; the `epmp-ai` service; its model, vector-store and EPMP-data integrations.
+- In scope: the 13 use cases in `90_project-context/use-cases/GENAI-USE-CASES.md`; the `epmp-ai` service; its model, vector-store and EPMP-data integrations.
 - Out of scope: the EPMP business services and UI themselves (consumed through contracts); model training.
 - Success measures: TBC per use case (groundedness, accuracy, latency, adoption).
 
@@ -69,7 +69,7 @@ For each critical journey document: trigger -> validation -> processing -> persi
 
 ## 9. Security
 
-Current state: no authentication or authorisation; findings D-01..D-07 in `01_use_case/GENAI-COVERAGE.md`. Target: JWT, per-user and per-project authorisation, VAPT controls, GenAI-specific guardrails (prompt injection, PII, output validation), audit without personal data. Threat model: TBC.
+Current state: no authentication or authorisation; findings D-01..D-07 in `90_project-context/use-cases/GENAI-COVERAGE.md`. Target: JWT, per-user and per-project authorisation, VAPT controls, GenAI-specific guardrails (prompt injection, PII, output validation), audit without personal data. Threat model: TBC.
 
 ## 10. NFRs and Deployment
 
@@ -77,7 +77,7 @@ Current state: no authentication or authorisation; findings D-01..D-07 in `01_us
 |---|---|---|---|---|
 | NFR-001 | Availability | TBC | TBC | TBC |
 
-Environments, topology, capacity, DR, CI/CD and rollback: TBC (`04_delivery/Release-01/IMPLEMENTATION-PLAN.md`, Release and rollback).
+Environments, topology, capacity, DR, CI/CD and rollback: TBC (`90_project-context/delivery/Release-01/IMPLEMENTATION-PLAN.md`, Release and rollback).
 
 ## 11. Observability and Operations
 

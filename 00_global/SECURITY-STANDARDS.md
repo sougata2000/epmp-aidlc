@@ -1,7 +1,7 @@
 # Security Standards
 
 Applies to all code in `epmp-ai/`. Detailed controls: `.kiro/skills/springboot-secure-code-writer/SKILL.md` and
-`references/vapt-controls.md`. Known defects (D-01..D-07): `01_use_case/GENAI-COVERAGE.md` section 3.
+`references/vapt-controls.md`. Known defects (D-01..D-07): `90_project-context/use-cases/GENAI-COVERAGE.md` section 3.
 
 | Area | Standard |
 |---|---|
@@ -15,4 +15,4 @@ Applies to all code in `epmp-ai/`. Detailed controls: `.kiro/skills/springboot-s
 | Data egress | No personal or confidential data to a model route that is not approved (Q-AI-02) |
 | Idempotency | `Idempotency-Key` on state-changing calls |
 
-Security approval gate: `04_delivery/Release-01/REVIEW-AND-SIGNOFF.md` (Security/privacy).
+Security approval gate: `90_project-context/delivery/Release-01/REVIEW-AND-SIGNOFF.md` (Security/privacy).

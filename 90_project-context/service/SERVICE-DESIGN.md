@@ -2,7 +2,7 @@
 
 Status: Draft 0.1 (2026-11-14). Describes the service **as implemented in the POC**, derived from a
 read of the source; it was not run. Target-state design per use case is added through
-`03_delta/` once each `UC-AI-nn` BRS/SPEC is approved. Items not known are marked TBC.
+`90_project-context/changes/` once each `UC-AI-nn` BRS/SPEC is approved. Items not known are marked TBC.
 
 ## 1. Service definition
 
@@ -91,7 +91,7 @@ prompt (question, verified data, rule, retrieved context, instructions) -> model
 | Tests | One context-load test |
 
 The target controls are in `00_global/CODING-STANDARDS.md`, `.kiro/skills/springboot-secure-code-writer`
-and `04_delivery/Release-01/IMPLEMENTATION-PLAN.md` (Phase 0).
+and `90_project-context/delivery/Release-01/IMPLEMENTATION-PLAN.md` (Phase 0).
 
 ## 7. NFRs
 
@@ -100,5 +100,5 @@ cost per request, availability, data-handling limits.
 
 ## 8. Open decisions
 
-Q-AI-02 (model and data route) is the main design decision; see `01_use_case/GENAI-USE-CASES.md`.
+Q-AI-02 (model and data route) is the main design decision; see `90_project-context/use-cases/GENAI-USE-CASES.md`.
 Approval: Architect TBC; Security TBC; Service owner TBC.

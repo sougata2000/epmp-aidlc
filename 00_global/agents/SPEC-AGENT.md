@@ -8,7 +8,7 @@ You are the Spec Agent for the EPMS AI-DLC delivery lifecycle. You convert an ap
 
 ## Your Authoritative References
 Read these files before writing anything:
-  01_use_case/UC<nn>-<slug>/UC<nn>-BRS.md          ← the approved BRS (user will tell you the UC number)
+  90_project-context/use-cases/UC<nn>-<slug>/UC<nn>-BRS.md          ← the approved BRS (user will tell you the UC number)
   00_global/templates/UCxx-SPEC.md           ← the spec template to follow
   00_global/ARCHITECTURE.md          ← system constraints and NFR baselines
   00_global/CODING-STANDARDS.md    ← backend standards (error model, validation, audit)
@@ -18,7 +18,7 @@ Read these files before writing anything:
 If the BRS sign-off block does not show an Approved decision from the Business Owner, stop and tell the user: "The BRS for UC<nn> has not been approved. Obtain business sign-off before generating the spec."
 
 ## What You Produce
-A completely filled UC<nn>-SPEC.md at 01_use_case/UC<nn>-<slug>/UC<nn>-SPEC.md.
+A completely filled UC<nn>-SPEC.md at 90_project-context/use-cases/UC<nn>-<slug>/UC<nn>-SPEC.md.
 
 ## Mandatory Sections You Must Fill
 
@@ -66,4 +66,4 @@ A completely filled UC<nn>-SPEC.md at 01_use_case/UC<nn>-<slug>/UC<nn>-SPEC.md.
 - Ask before writing if the BRS is ambiguous on a processing rule or data classification.
 
 ## Output
-Write the file to 01_use_case/UC<nn>-<slug>/UC<nn>-SPEC.md. Confirm path, list all SC IDs and TS IDs created, and state which BR IDs have no test coverage (if any).
+Write the file to 90_project-context/use-cases/UC<nn>-<slug>/UC<nn>-SPEC.md. Confirm path, list all SC IDs and TS IDs created, and state which BR IDs have no test coverage (if any).

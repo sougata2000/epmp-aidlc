@@ -3,7 +3,7 @@
 Status: Draft. No test has been run in this folder. Standards: `00_global/TESTING-STANDARDS.md`.
 
 ## Scope
-Phase 0 foundation (`IMPLEMENTATION-PLAN.md`, GEN-001..GEN-015) and the use cases drafted in `01_use_case/` (UC09, UC12, UC15).
+Phase 0 foundation (`IMPLEMENTATION-PLAN.md`, GEN-001..GEN-015) and the use cases drafted in `90_project-context/use-cases/` (UC09, UC12, UC15).
 
 ## Entry criteria
 - SPEC for each use case in scope approved by the Product Owner.

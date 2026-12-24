@@ -12,7 +12,7 @@
 | Approval | Pending (Architect, DBA/API owner) |
 
 ## Rules
-- Baseline files describe the deployed service. Change them only when a delta from `03_delta/` is merged and released.
+- Baseline files describe the deployed service. Change them only when a delta from `90_project-context/changes/` is merged and released.
 - Each merged delta raises the baseline version here and records the CR ID.
 
 ## Applied deltas

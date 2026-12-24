@@ -7,9 +7,9 @@ run in this folder. Owners and dates are TBC. Human approval gates are in `REVIE
 
 | Input | Reference |
 |---|---|
-| Use cases | `01_use_case/GENAI-USE-CASES.md` (UC-AI-01..13); per-use-case BRS/SPEC not yet drafted |
-| Coverage and defects | `01_use_case/GENAI-COVERAGE.md` |
-| Baseline service design and contract | `02_service/SERVICE-DESIGN.md`, `openapi.yaml`, `schema.sql` |
+| Use cases | `90_project-context/use-cases/GENAI-USE-CASES.md` (UC-AI-01..13); per-use-case BRS/SPEC not yet drafted |
+| Coverage and defects | `90_project-context/use-cases/GENAI-COVERAGE.md` |
+| Baseline service design and contract | `90_project-context/service/SERVICE-DESIGN.md`, `openapi.yaml`, `schema.sql` |
 | Standards | `00_global/*`, `.kiro/skills/springboot-secure-code-writer` (incl. `references/vapt-controls.md`), `.kiro/skills/epms-react-ui-builder` |
 | Security controls | `05 Data/VAPT/*` |
 
